@@ -1,0 +1,12 @@
+@baseUrl = http://localhost:3000
+@TOKEN = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo0LCJpYXQiOjE3NzI2NTE0MzMsImV4cCI6MTc3MjY1NTAzM30.0Rym94ZPEgo5cHSlv-zH9QJWPOkAq14_-HupK70v2MQ
+
+### update list
+PATCH {{baseUrl}}/lists/1
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+    "title": "patte",
+  "position": 1
+}

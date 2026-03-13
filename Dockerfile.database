@@ -1,0 +1,15 @@
+# On utilise l'image sur laquelle se reposer
+FROM postgres:17-alpine
+
+# Soit vous faites cette option :
+# WORKDIR /docker-entrypoint-initdb.d
+# COPY ./data .
+
+# Soit celle-ci :
+COPY ./data /docker-entrypoint-initdb.d
+
+# On expose le port (facultatif)
+EXPOSE 5432
+
+# docker build -f .\Dockerfile.database -t okanban-database .
+# docker run -p 5433:5432 -d --name bdd --network okanban-network -e POSTGRES_USER=okanban -e POSTGRES_PASSWORD=okanban -e POSTGRES_DB=okanban okanban-database

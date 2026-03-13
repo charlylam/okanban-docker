@@ -1,0 +1,11 @@
+@baseUrl = http://localhost:3000
+@TOKEN = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJpYXQiOjE3NzI3MTc4NzksImV4cCI6MTc3MjcyMTQ3OX0.4fk0FfnZnypVydEhNWqOneo4j9hk8XKFLpPGJKisRn8
+
+### Ask for spellcheck
+POST {{baseUrl}}/spellcheck
+Content-Type: application/json
+Authorization: Bearer {{TOKEN}}
+
+{
+    "text": "j'aime le pemplemouze"
+}

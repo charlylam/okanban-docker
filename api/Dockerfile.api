@@ -1,0 +1,23 @@
+# On indique l'image sur laquelle on va se reposer
+FROM node:lts-alpine
+
+# On défini le répertoire de travail du conteneur
+WORKDIR /usr/src/app
+
+# On va faire la copie
+COPY package.json .
+
+# On installe les dépendances
+RUN npm i --omit=dev
+
+# On copie le reste
+COPY . .
+
+# On expose le port utilisé (facultatif)
+EXPOSE 3000
+
+# Commande qui va s'executer au lancement du conteneur
+CMD ["npm", "start"]
+
+# docker build -f Dockerfile.api -t okanban-api .
+# docker run -d --name api --network okanban-network -p 3000:3000 okanban-api

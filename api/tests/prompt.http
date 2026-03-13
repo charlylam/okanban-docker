@@ -1,0 +1,11 @@
+@baseUrl = http://localhost:3000
+@TOKEN = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo0LCJpYXQiOjE3NzI3MTYzNTgsImV4cCI6MTc3MjcxOTk1OH0.mOkgftHIua8H_E87_DqZ9UzJpy1bdEkHT__LFm6rvAA
+
+### Add prompt
+POST {{baseUrl}}/prompt
+Content-Type: application/json
+Authorization: Bearer {{TOKEN}}
+
+{
+    "prompt": "Comment s'écrit banane en anglais ?"
+}

@@ -1,0 +1,25 @@
+@BASE_URL=http://localhost:3000
+@TOKEN=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoyLCJpYXQiOjE3NzI2MjkxOTYsImV4cCI6MTc3MjYzMjc5Nn0.DVNtF8I9UTRKjA3SDmFVuKsWu7IXqZfrYbqRzY54MI4
+
+### Register user
+POST {{BASE_URL}}/auth/register
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "123"
+}
+
+
+### Login user
+POST {{BASE_URL}}/auth/login
+Content-Type: application/json
+
+{
+    "username": "morgan",
+    "password": "morgan"
+}
+
+### Get Current user info
+GET {{BASE_URL}}/auth/me
+Authorization: Bearer {{TOKEN}}

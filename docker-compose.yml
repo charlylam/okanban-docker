@@ -1,0 +1,41 @@
+services:
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile.api
+    ports:
+      - 3000:3000
+    depends_on:
+      - db
+    container_name: okanban-api
+    environment:
+      PG_URL: postgres://okanban:okanban@db:5432/okanban
+      JWT_SECRET: secret
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile.cli
+    ports: 
+      - 4173:4173
+    depends_on:
+     - api
+    container_name: okanban-cli
+
+  db:
+    image: postgres:17-alpine
+    container_name: okanban-database
+    env_file:
+      - .database.docker.env
+    volumes:
+      - ./api/data:/docker-entrypoint-initdb.d
+      - pg-okanban:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U okanban -d okanban"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pg-okanban:

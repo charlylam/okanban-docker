@@ -1,0 +1,27 @@
+# On part d'une image existante
+FROM node:lts-alpine
+
+# Répertoire de travail dans le conteneur
+WORKDIR /usr/src/app
+
+# Copie de package.json et package-lock.json dans le conteneur
+COPY ./package*.json ./
+
+# On lance NPM pour l'installation des dépendances
+RUN npm i
+
+# Copie du code dans le conteneur
+COPY . .
+
+# On lance la construction de l'application
+RUN npm run build
+
+# On expose le port 4173 (facultatif)
+EXPOSE 4173
+
+# On lance l'application
+CMD [ "npm", "run", "preview", "--", "--host" ]
+# -- --host permet de rendre accessible sur d'autres appareils
+
+# docker build -f Dockerfile.cli -t okanban-cli .
+# docker run -d --name cli --network okanban-network -p 8080:4173 okanban-cli
